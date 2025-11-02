@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Guru Nanak Jayanti!</title>
+    <style>
+        body {
+            font-family: 'Gurmukhi MN', 'Arial Unicode MS', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: linear-gradient(to bottom, #f9f0e3, #e6d3b3); /* Light religious theme background */
+            color: #4a2c0f; /* Dark brown text color */
+            overflow: hidden; /* For firecracker effects */
+        }
+        .container {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            max-width: 90%;
+            width: 500px;
+            box-sizing: border-box;
+            border: 2px solid #a87e4c; /* Golden border */
+        }
+        h1 {
+            color: #8c5b2a; /* Golden-brown for heading */
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            animation: fadeIn 2s ease-out;
+        }
+        #senderMessage {
+            font-size: 1.5em;
+            color: #5c3a1d;
+            margin-bottom: 25px;
+            animation: slideIn 1.5s ease-out;
+        }
+        .gif-container {
+            margin: 20px 0;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .gif-container img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+        .input-section {
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        #nameInput {
+            padding: 12px;
+            border: 1px solid #a87e4c;
+            border-radius: 8px;
+            font-size: 1.1em;
+            width: 80%;
+            max-width: 300px;
+            margin-bottom: 15px;
+            text-align: center;
+            color: #4a2c0f;
+        }
+        #shareBtn {
+            background-color: #4CAF50; /* WhatsApp green */
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2em;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background-color 0.3s ease;
+        }
+        #shareBtn:hover {
+            background-color: #45a049;
+        }
+        #shareBtn img {
+            width: 24px;
+            height: 24px;
+        }
+        .firework {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: white;
+            border-radius: 50%;
+            opacity: 0;
+            animation: fireworkExplode 1.5s ease-out forwards;
+            pointer-events: none;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes fireworkExplode {
+            0% { transform: scale(0); opacity: 1; }
+            50% { transform: scale(1.5); opacity: 0.8; }
+            100% { transform: scale(0); opacity: 0; }
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2em;
+            }
+            #senderMessage {
+                font-size: 1.2em;
+            }
+            .container {
+                padding: 20px;
+            }
+            #nameInput, #shareBtn {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+<table>
+<tr>
+<td>
+<script type="text/javascript"> atOptions = { 'key' : '2ac6407634e79253b39c057801419b03', 'format' : 'iframe', 'height' : 20, 'width' : 50, 'params' : {} }; 
+</script>
+ <script type="text/javascript" src="//www.highperformanceformat.com/2ac6407634e79253b39c057801419b03/invoke.js"></script>
+</td>
+</tr>
+</table>
+
+   
+ <div class="container">
+        <h1>Happy Guru Nanak Jayanti!</h1>
+       <p id="senderMessage"></p>
+        
+        <div class="gif-container">
+            <!-- Replace 'guru.gif' with your actual GIF file name -->
+            <img src="guru.gif" alt="Guru Nanak Dev Ji Animation">
+        </div>
+
+        <div class="input-section">
+            <input type="text" id="nameInput" placeholder="Apna naam yahan likhein">
+            <button id="shareBtn" onclick="generateAndShareLink()">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp Icon">
+                Link Share Karein
+            </button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const senderName = urlParams.get('from');
+            const senderMessageElement = document.getElementById('senderMessage');
+            const inputSection = document.querySelector('.input-section');
+
+            if (senderName) {
+                senderMessageElement.textContent = Waheguru Ji Ka Khalsa, Waheguru Ji Ki Fateh! From ${senderName};
+                inputSection.style.display = 'none'; // Hide input if name is already present
+                triggerFirecrackerEffect(); // Firecrackers if opened with a name
+            } else {
+                senderMessageElement.textContent = Apna naam likhkar apne priyajano ko shubhkaamnayein bhejein!;
+            }
+        });
+
+        function generateAndShareLink() {
+            const nameInput = document.getElementById('nameInput');
+            const userName = nameInput.value.trim();
+
+            if (userName) {
+                const currentUrl = window.location.origin + window.location.pathname;
+                const shareableLink = ${currentUrl}?from=${encodeURIComponent(userName)};
+
+                if (navigator.share) {
+                    navigator.share({
+                        title: 'Happy Guru Nanak Jayanti!',
+                        text: Aapko aur aapke parivar ko Guru Nanak Jayanti ki lakh lakh badhaiyan!,
+                        url: shareableLink,
+                    })
+                    .then(() => console.log('Successfully shared'))
+                    .catch((error) => console.error('Error sharing:', error));
+                } else {
+                    // Fallback for browsers that don't support Web Share API
+                    const whatsappUrl = whatsapp://send?text=Aapko aur aapke parivar ko Guru Nanak Jayanti ki lakh lakh badhaiyan! ${shareableLink};
+                    window.open(whatsappUrl, '_blank');
+                    alert(Link copy ho gaya hai! WhatsApp par share karein: \n${shareableLink});
+                }
+            } else {
+                alert('Kripya apna naam darj karein!');
+            }
+        }
+
+        function triggerFirecrackerEffect() {
+            const numFireworks = 10; // Number of firecrackers
+            for (let i = 0; i < numFireworks; i++) {
+                createFirework();
+            }
+        }
+
+        function createFirework() {
+            const firework = document.createElement('div');
+            firework.className = 'firework';
+            
+            // Random position
+            firework.style.left = ${Math.random() * 100}vw;
+            firework.style.top = ${Math.random() * 100}vh;
+
+            // Random color
+            const colors = ['#FFD700', '#FFA500', '#FF4500', '#ADFF2F', '#1E90FF', '#BA55D3'];
+            firework.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            
+            document.body.appendChild(firework);
+
+            // Remove firework after animation
+            firework.addEventListener('animationend', () => {
+                firework.remove();
+            });
+        }
+    </script>
+</body>
+</html>
